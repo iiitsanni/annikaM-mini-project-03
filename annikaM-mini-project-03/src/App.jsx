@@ -6,9 +6,21 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(1)
 
-    const sauce = ['Tomato','Alfredo','Marinara']
-    const meat=['Ground beef', 'Chicken']
-    const pasta = ['Spaghetti','Penne','Rigatoni']
+    const sauce = [
+        {label: "Tomato Sauce", value: "tomatoSauce"},
+        {label: "Alfredo Sauce", value: "alfredo"},
+        {label: "Marinara", value: "marinara"}
+    ];
+    const meat = [
+        {label: "Ground Beef", value: "beef"},
+        {label: "Chicken", value: "chicken"},
+        {label: "Pork", value: "pork"}
+    ];
+    const pasta = [
+        {label: "Spaghetti", value: "spaghetti"},
+        {label: "Penne", value: "penne"},
+        {label: "Macaroni", value: "macaroni"}
+    ];
 
     const [selectedsauce, setSauce] = useState('')
     const [selectedmeat, setMeat] = useState('')
