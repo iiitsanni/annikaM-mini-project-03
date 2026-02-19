@@ -4,31 +4,87 @@ import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(1)
+
+    const sauce = ['Tomato','Alfredo','Marinara']
+    const meat=['Ground beef', 'Chicken']
+    const pasta = ['Spaghetti','Penne','Rigatoni']
+
+    const [selectedsauce, setSauce] = useState('')
+    const [selectedmeat, setMeat] = useState('')
+    const [selectedpasta, setPasta] = useState('')
+
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+      <>
+          <div className='dropdown'>
+              <select value={selectedsauce} onChange={(e) => setSauce(e.target.value)}>
+                  <option value="">-- Select a Sauce --</option>
+                  {sauce.map((s, i) => (
+                      <option key={i} value={s.label}>
+                          {s.label}
+                      </option>
+                  ))}
+              </select>
+
+              <select value={selectedmeat} onChange={(e) => setMeat(e.target.value)}>
+                  <option value="">-- Select Meat --</option>
+                  {meat.map((m, i) => (
+                      <option key={i} value={m.label}>
+                          {m.label}
+                      </option>
+                  ))}
+              </select>
+
+              <select value={selectedpasta} onChange={(e) => setPasta(e.target.value)}>
+                  <option value="">-- Select a Pasta --</option>
+                  {pasta.map((p, i) => (
+                      <option key={i} value={p.label}>
+                          {p.label}
+                      </option>
+                  ))}
+              </select>
+
+          </div>
+
+          <h1>Your Groceries</h1>
+
+          <div className="list">
+
+              <ul>
+
+
+                  {selectedsauce && (
+                      <li className="grocery-row">
+                          {selectedsauce}
+                          <AddGroceries/>
+                          <button className='remove' onClick={() => setSauce('')}>Remove</button>
+                      </li>
+                  )}
+
+
+                  {selectedmeat && (
+                      <li className="grocery-row">
+                          {selectedmeat}
+                          <AddGroceries/>
+                          <button className='remove' onClick={() => setMeat('')}>Remove</button>
+                      </li>
+                  )}
+
+
+                  {selectedpasta && (
+                      <li className="grocery-row">
+                          {selectedpasta}
+                          <AddGroceries />
+                          <button className='remove' onClick={() => setPasta('')}>Remove</button>
+                      </li>
+                  )}
+
+              </ul>
+          </div>
+
+
+      </>
   )
 }
 
